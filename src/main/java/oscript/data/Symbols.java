@@ -197,7 +197,6 @@ public class Symbols {
 	public static final int RELATION_TYPE= 198;
 	public static final int AUTH_ID= 199;
 	public static final int REMOVE= 200;
-	public static final int IN = 201;
 	public static final int CONTAINS = 202;
 	public static final int TOSTRING1= 203;
 	public static final int TO_STRING2= 204;
@@ -472,7 +471,7 @@ public class Symbols {
     public static final int IS_SERVER_MODE_TEST=455;
     public static final int IS_SERVER_MODE_PROD=456;
     public static final int VARGS_IN =457;	// "in" - function auto vargs 
-
+    
     public static void init() 
 	{     
 	    Symbol.setSymbol(IS_ADMIN,"isAdmin");
@@ -679,7 +678,6 @@ public class Symbols {
 		Symbol.setSymbol(RELATION_TYPE,"relation_type");
 		Symbol.setSymbol(AUTH_ID,"auth_id");
 		Symbol.setSymbol(REMOVE,"remove");
-		Symbol.setSymbol(IN,"in");
 		Symbol.setSymbol(CONTAINS,"contains");
 		Symbol.setSymbol(TOSTRING1,"toString");
 		Symbol.setSymbol(TO_STRING2,"to_string");
