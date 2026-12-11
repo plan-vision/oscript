@@ -91,7 +91,7 @@ public final class OArray extends Value implements MemberTable {
 			return _fSize;
 		case IS_EMPTY:
 		case IS_EMPTY2:
-			return length() != 0 ? OSpecial.functionValueWrapperFalse : OSpecial.functionValueWrapperTrue;
+			return length() != 0 ? OBoolean.functionValueWrapperFalse : OBoolean.functionValueWrapperTrue;
 		case FIRST:
 			return new FunctionValueWrapper(size == 0 ? Value.NULL : elementAt(0));
 		case LAST:

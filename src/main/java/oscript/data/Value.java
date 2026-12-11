@@ -1035,90 +1035,114 @@ public abstract class Value implements MemberTable {
   //-----------------------------------------------------------------------------------------------------
   public final Value callAsFunction() {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(0);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsFunction(Value arg1) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(1);
-	  t.push1(arg1);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push1(arg1);
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsFunction(Value arg1,Value arg2) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(2);
-	  t.push2(arg1,arg2);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push2(arg1,arg2);
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsFunction(Value arg1,Value arg2,Value arg3) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(3);
-	  t.push3(arg1,arg2,arg3);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push3(arg1,arg2,arg3);
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsFunction(Value arg1,Value arg2,Value arg3,Value arg4) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(4);
-	  t.push4(arg1,arg2,arg3,arg4);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push4(arg1,arg2,arg3,arg4);
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   //---------------------------------------------------------------------------------
   public final Value callAsConstructor() {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(0);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsConstructor(Value arg1) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(1);
-	  t.push1(arg1);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push1(arg1);
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsConstructor(Value arg1,Value arg2) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(2);
-	  t.push2(arg1,arg2);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push2(arg1,arg2);
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsConstructor(Value arg1,Value arg2,Value arg3) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(3);
-	  t.push3(arg1,arg2,arg3);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push3(arg1,arg2,arg3);
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   public final Value callAsConstructor(Value arg1,Value arg2,Value arg3,Value arg4) {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(4);
-	  t.push4(arg1,arg2,arg3,arg4);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      t.push4(arg1,arg2,arg3,arg4);
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
   //---------------------------------------------------------------------------------
  public final Value callAsFunction( Value[] args ) throws PackagedScriptObjectException
   {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(args.length);
-	  for (int i=0;i<args.length;i++) t.push1(args[i]);
-	  Value res = callAsFunction(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      for (int i=0;i<args.length;i++) t.push1(args[i]);
+	      return callAsFunction(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
 
   public final Value callAsConstructor( Value[] args ) throws PackagedScriptObjectException
   {
 	  MemberTable t = StackFrame.currentStackFrame.allocateMemberTable(args.length);
-	  for (int i=0;i<args.length;i++) t.push1(args[i]);
-	  Value res = callAsConstructor(StackFrame.currentStackFrame, t);
-	  t.free();
-	  return res;
+	  try {
+	      for (int i=0;i<args.length;i++) t.push1(args[i]);
+	      return callAsConstructor(StackFrame.currentStackFrame, t);
+	  } finally {
+	      t.free();
+	  }
   }
  
 

@@ -469,7 +469,7 @@ public abstract class StackFrame {
 			this.off = membersIdx[0];
 			this.len = initialLen = len;
 			this.sz = 0;
-			if ((len + off) > membersCount)
+			if (len < 0 || len > membersCount - off)
 				throw new ProgrammingErrorException("failed to allocate from stack for " + this + ", idx=" + idx[0]);
 			membersIdx[0] = off + len;
 		}
@@ -555,9 +555,8 @@ public abstract class StackFrame {
 			int grow = sz - len;
 			if (grow > 0) {
 				if (members == StackFrame.this.members) {
-					// if off+len == membersIdx, then we are the topmost array on the stack
-					// so it is safe to grow up:
-					if (membersIdx[0] == (off + len)) {
+					// Only the top table can grow in place, and only within the shared stack.
+					if (membersIdx[0] == off + len && sz <= membersCount - off) {
 						len += grow;
 						membersIdx[0] += grow;
 					} else {

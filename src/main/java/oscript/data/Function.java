@@ -326,19 +326,20 @@ public class Function extends Type
     }
     else
     {
-      Scope scope;
-      SymbolTable smit = smitAll;
-      if( args == null )
-          args = fd.hasFxnInScope ? new OArray(0) : sf.allocateMemberTable(0);
-        args = fd.mapArgs(args);  // even if args length is zero, to deal with var-args
-        if( !fd.hasFxnInScope )
-          scope = sf.allocateFunctionScope( this, enclosingScope, smit, args,null/*,null*/);
-        else
-          scope = new FunctionScope( this, enclosingScope, smit, args );
+      MemberTable owned = args == null && !fd.hasFxnInScope ? sf.allocateMemberTable(0) : null;
+      Scope scope = null;
       try {
-        return (Value)(sf.evalNode( fd.program, scope ));
+        if (args == null)
+          args = owned != null ? owned : new OArray(0);
+        args = fd.mapArgs(args);
+        if (!fd.hasFxnInScope)
+          scope = sf.allocateFunctionScope(this, enclosingScope, smitAll, args, null);
+        else
+          scope = new FunctionScope(this, enclosingScope, smitAll, args);
+        return (Value)sf.evalNode(fd.program, scope);
       } finally {
-        scope.free();
+        if (scope != null) scope.free();
+        if (owned != null) owned.free();
       }
     }
   }
@@ -515,6 +516,14 @@ public class Function extends Type
   
   public Scope getEnclosingScope() {
       return enclosingScope;
+  }
+
+  /** For host implementations that supply their own function body. */
+  protected Function() {
+    staticScope = null;
+    superFxn = null;
+    fd = null;
+    smitAll = null;
   }
 
 }

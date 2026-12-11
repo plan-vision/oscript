@@ -53,6 +53,10 @@ public class OBoolean extends OObject
   public final static Value TYPE = BuiltinType.makeBuiltinType("oscript.data.OBoolean");
   public static final OBoolean TRUE  = new OBoolean(true);
   public static final OBoolean FALSE = new OBoolean(false);
+
+  public static final FunctionValueWrapper functionValueWrapperNULL = new FunctionValueWrapper(null);
+  public static final FunctionValueWrapper functionValueWrapperTrue = new FunctionValueWrapper(TRUE);
+  public static final FunctionValueWrapper functionValueWrapperFalse = new FunctionValueWrapper(FALSE);
   
   /*=======================================================================*/
   /**

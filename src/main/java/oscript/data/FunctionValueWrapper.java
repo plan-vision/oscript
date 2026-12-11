@@ -14,8 +14,6 @@ import oscript.util.StackFrame;
  */
 public final class FunctionValueWrapper extends ValueWrapperTempReference {
 	
-	public final static FunctionValueWrapper NULL = new FunctionValueWrapper(null);
-	
 	private Value ref;
 	public FunctionValueWrapper(Value val) {
 		super();	
